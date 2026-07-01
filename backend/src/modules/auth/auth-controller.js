@@ -18,7 +18,9 @@ const handleLogout = asyncHandler(async (req, res) => {
     const message = await logout(refreshToken);
     clearAllCookies(res);
 
-    res.status(204).json(message);
+    // 204 must not carry a body; returning JSON with 204 breaks clients that
+    // parse the response (RTK Query). Use 200 so the success payload is valid.
+    res.status(200).json(message);
 });
 
 const handleTokenRefresh = asyncHandler(async (req, res) => {
